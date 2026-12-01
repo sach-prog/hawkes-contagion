@@ -1,0 +1,38 @@
+Multivariate Hawkes (exponential kernel)
+  spectral radius = 0.830 (stationary)
+  log-lik = -6785.21   AIC = 13810.43   BIC = 14487.82
+
+                      mu half-life*   endog.
+  JPMorgan        0.0211      0.149     0.58
+  BankAmerica     0.0102      0.735     0.80
+  Citigroup       0.0189      0.169     0.62
+  Goldman         0.0241      0.143     0.52
+  HSBC            0.0078      7.576     0.85
+  Barclays        0.0055     10.259     0.89
+  Lloyds          0.0011     13.129     0.98
+  BNP             0.0049     12.748     0.90
+  DeutscheBk      0.0037     13.591     0.93
+  Santander       0.0069     11.293     0.86
+  * alpha-weighted average half-life of the excitation received (time units)
+
+  Branching matrix alpha[target, source]:
+                JPMorgan BankAmer Citigrou  Goldman     HSBC Barclays   Lloyds      BNP Deutsche Santande
+  JPMorgan         0.000    0.000    0.000    0.000    0.098    0.078    0.076    0.073    0.176    0.079
+  BankAmerica      0.000    0.000    0.003    0.000    0.107    0.202    0.113    0.149    0.174    0.047
+  Citigroup        0.000    0.000    0.000    0.000    0.099    0.119    0.053    0.092    0.221    0.039
+  Goldman          0.000    0.000    0.000    0.000    0.069    0.094    0.037    0.084    0.135    0.098
+  HSBC             0.150    0.143    0.000    0.138    0.109    0.000    0.103    0.063    0.139    0.000
+  Barclays         0.138    0.077    0.086    0.130    0.020    0.237    0.000    0.202    0.000    0.000
+  Lloyds           0.153    0.079    0.236    0.000    0.000    0.033    0.374    0.103    0.000    0.000
+  BNP              0.000    0.166    0.130    0.015    0.000    0.061    0.000    0.344    0.041    0.146
+  DeutscheBk       0.195    0.046    0.000    0.041    0.000    0.000    0.090    0.219    0.185    0.152
+  Santander        0.000    0.085    0.000    0.121    0.002    0.103    0.000    0.036    0.178    0.340
+
+Model comparison
+model                   k      loglik         AIC   OOS loglik
+poisson                10     -8347.6     16715.2      -2076.6
+hawkes_self_only       30     -7231.3     14522.6      -1800.9
+hawkes_full           120     -6785.2     13810.4      -1721.3
+
+LR test, contagion vs self-excitation only: stat = 892.2, df = 90, p = 2.9e-132
+Out-of-sample gain per test event: 0.750 nats vs Poisson, 0.168 nats vs self-only

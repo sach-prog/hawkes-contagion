@@ -1,0 +1,30 @@
+Multivariate Hawkes (exponential kernel)
+  spectral radius = 0.500 (stationary)
+  log-lik = -5283.99   AIC = 10663.99   BIC = 10915.30
+
+               mu half-life*   endog.
+  US-A     0.0226      0.926     0.50
+  US-B     0.0252      1.137     0.48
+  US-C     0.0248      1.024     0.53
+  EU-A     0.0245      1.792     0.51
+  EU-B     0.0178      1.491     0.55
+  EU-C     0.0256      1.015     0.40
+  * alpha-weighted average half-life of the excitation received (time units)
+
+  Branching matrix alpha[target, source]:
+             US-A     US-B     US-C     EU-A     EU-B     EU-C
+  US-A      0.188    0.157    0.089    0.021    0.000    0.012
+  US-B      0.171    0.153    0.071    0.058    0.035    0.000
+  US-C      0.192    0.063    0.271    0.003    0.019    0.027
+  EU-A      0.156    0.027    0.000    0.211    0.114    0.057
+  EU-B      0.090    0.000    0.002    0.111    0.206    0.089
+  EU-C      0.036    0.041    0.011    0.072    0.060    0.155
+
+Model comparison
+model                   k      loglik         AIC   OOS loglik
+poisson                 6     -5647.1     11306.1      -1744.2
+hawkes_self_only       18     -5431.7     10899.3      -1678.3
+hawkes_full            48     -5284.0     10664.0      -1647.2
+
+LR test, contagion vs self-excitation only: stat = 295.3, df = 30, p = 2.2e-45
+Out-of-sample gain per test event: 0.225 nats vs Poisson, 0.072 nats vs self-only
